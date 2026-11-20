@@ -2,15 +2,19 @@
 
 The next version of [ayaanhafeez.dev](https://www.ayaanhafeez.dev): a CRT terminal design
 after the Terminal Mystery launch site (Rosé Pine on JetBrains Mono, block-letter banner,
-boot-log hero, the game's status bar). Aimed at software internships: backend, AI tooling,
+falling-text masthead, the game's status bar). Aimed at software internships: backend, AI tooling,
 and apps, with systems as an interest.
 
-Right now it is a static site in `public/`: `index.html`, `styles.css`, and `script.js` (only the optional
-`:` command line). `CONTENT.md` is the fact-checked source for every claim on the page.
+The portfolio copy and links are static HTML in `public/`. JavaScript animates the
+masthead and enhances section navigation and the optional `:` command line. `CONTENT.md` is the fact-checked source for every claim on the page.
 
 ```bash
-python3 -m http.server 4100 -d public   # then open http://127.0.0.1:4100/
+python3 -m http.server 4100 --bind 0.0.0.0 --directory public
 ```
+
+Open `http://127.0.0.1:4100/` on the computer. On a phone connected to the same
+Wi-Fi, use the computer’s Wi-Fi address in place of `127.0.0.1`. On this Mac,
+`ipconfig getifaddr en0` prints that address.
 
 ## Deploying
 
