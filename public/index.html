@@ -221,6 +221,30 @@ $ brew install --cask kitsune</code></pre>
 
         <article class="project card">
           <header class="project-heading">
+            <h3>Kessler fuzzy agent <span class="dim">fuzzy-logic game AI · 2nd of 15 teams</span></h3>
+            <p class="when"><time datetime="2026-11">Nov 2026</time></p>
+          </header>
+          <dl>
+            <dt>what</dt><dd>A fuzzy-logic controller that flies a ship in the Kessler asteroids game: it aims, fires, dodges, and drops mines. Built for ECE 449 by a team of three, and placed 2nd of 15 teams in the class tournament.</dd>
+            <dt>hard part</dt><dd>Every shot has to land, so targeting models the game's physics exactly: it solves intercepts against all nine wrap-around copies of each asteroid and simulates the bullet before firing, and its turn rules land on the firing heading in the frame it shoots. Movement rolls candidate thrust plans 1.5&nbsp;s ahead against every asteroid and mine, and fuzzy rules pick the safest. Both run on a small vectorized Sugeno engine I wrote because scikit-fuzzy took milliseconds per frame. I built the fuzzy engine, targeting, movement, mines, and integration; teammates built the benchmark harness and the genetic algorithm that tunes the rule weights.</dd>
+            <dt>tech</dt><dd class="tags">Python / NumPy / fuzzy logic / genetic algorithm</dd>
+            <dt>links</dt><dd>Private course repo</dd>
+          </dl>
+          <div class="project-proof">
+            <table class="proof-table">
+              <caption>Course's 12 standard scenarios, one ship</caption>
+              <thead><tr><td></td><th scope="col">instructor's</th><th scope="col">ours</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">hits</th><td>505</td><td>4951</td></tr>
+                <tr><th scope="row">accuracy</th><td>0.839</td><td>0.998</td></tr>
+                <tr><th scope="row">deaths</th><td>32</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="project card">
+          <header class="project-heading">
             <h3>ssht <span class="dim">persistent SSH sessions</span></h3>
             <p class="when"><time datetime="2026-06">Jun</time> – <time datetime="2026-08">Aug 2026</time></p>
           </header>
@@ -280,6 +304,11 @@ user process
       <section id="more">
         <h2><span class="prompt" aria-hidden="true">$ ls -a ~/</span><span class="sr-only">more </span>projects</h2>
         <ul class="more">
+          <li class="card">
+            <h3>CampsiteLottery</h3>
+            <p>Android campsite-lottery app (Kotlin, Compose, Firestore) built by a team of seven in weekly Scrum sprints, with a GitHub issue backlog and peer-reviewed PRs. I shipped 15 merged PRs, the team's most commits, and its CI.</p>
+            <p class="pr"><a href="https://github.com/cmput301-iceage/project" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+          </li>
           <li class="card">
             <h3>macwifi</h3>
             <p>Terminal UI for managing Wi-Fi on macOS, a clean-room port of the Linux tool impala, with a LaunchAgent daemon and client talking over a Unix socket.</p>
