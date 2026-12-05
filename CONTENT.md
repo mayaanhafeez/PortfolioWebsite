@@ -89,7 +89,7 @@ not the whole pitch.
 
 ---
 
-## Featured projects (6, a mix: app, AI tooling, dev tool, extension, hackathon team project, one systems deep-dive) — show every field, open by default, no "show more"
+## Featured projects (7, a mix: app, AI tooling, dev tool, extension, hackathon team project, course team project, one systems deep-dive) — show every field, open by default, no "show more"
 
 Each has: name, what it does (one line), what was hard or interesting, tech tags, links,
 and a proof element.
@@ -155,7 +155,37 @@ and a proof element.
   4.8/4.8, 16.4/16.0, 2.1/1.6).
 - Dates: Nov 6 – 9, 2026
 
-### 4. ssht: persistent SSH sessions
+### 4. Kessler fuzzy agent: fuzzy-logic game AI (ECE 449 group project)
+- What: A fuzzy-logic controller that flies a ship in the Kessler asteroids game (Kessler
+  2.4.0): it aims, fires, dodges, and drops mines. Team of three (Ayaan, Aymaan Khan,
+  Mehakdeep Kaur Thind). Placed 2nd of 15 teams in the class tournament (Ayaan, 2026-12-05;
+  15 teams, not 15 people).
+- Hard part: Targeting models the engine's physics exactly (intercepts against all nine
+  wrap-around images, bullet simulated before firing, Sugeno turn rules that land on the
+  firing heading in the frame it shoots). Movement rolls candidate thrust plans 1.5 s ahead
+  against every asteroid, the other ship, and every mine blast; fuzzy desirability picks the
+  plan. Both run on a small vectorized Sugeno (TSK) engine Ayaan wrote because skfuzzy cost
+  milliseconds per frame.
+- Ayaan's parts (from the commit history): `fuzzy.py` engine, `common.py` geometry and exact
+  ship motion, targeting, movement, mines, `team_controller.py` integration, and the
+  single-file submission bundler. Teammates: `benchmark.py` (Aymaan) and the genetic
+  algorithm that tunes 30 rule weights (Mehakdeep). Never claim the GA or the benchmark.
+- Tech: Python, NumPy, fuzzy logic, genetic algorithm
+- Links: none. The repo (mayaanhafeez/ECE449_Group_Project) is private coursework; don't
+  change its visibility.
+- Proof (small table; README "Task 3 – Movement results", 12-scenario standard suite, one
+  ship, targeting + movement, before mines and GA tuning):
+  | | instructor's | ours |
+  |---|---|---|
+  | hits | 505 | 4951 |
+  | accuracy | 0.839 | 0.998 |
+  | deaths | 32 | 1 |
+  The instructor's controller is Dr. Scott Dick's sample from Canvas. The one death is an
+  asteroid spawning on the ship at frame 0. Other README figures: TeamController beat the
+  basic test controller 893–157 and Dr. Dick's 849–201, 5/5 games each (seed 0, before GA).
+- Dates: Nov 2026
+
+### 5. ssht: persistent SSH sessions
 - What: Turns every SSH connection into a resumable tmux session, so work survives sleep,
   network drops, and switching machines.
 - Hard part: It wraps the system `ssh` instead of reimplementing it, so ProxyJump, keys,
@@ -172,7 +202,7 @@ and a proof element.
   ```
 - Dates: Jun – Aug 2026
 
-### 5. FocusNode: site blocker for Chrome and Firefox
+### 6. FocusNode: site blocker for Chrome and Firefox
 - What: A browser extension that blocks distracting sites while focus mode is on, published
   on the Chrome Web Store and Firefox Add-ons.
 - Hard part: One React + Vite codebase ships to Chrome, Firefox, and Zen through the
@@ -187,7 +217,7 @@ and a proof element.
   Don't cite user counts (5 Chrome, 1 Firefox as of Oct 2026).
 - Dates: Jan – Jul 2026
 
-### 6. Bare-metal Raspberry Pi 3 kernel
+### 7. Bare-metal Raspberry Pi 3 kernel
 - What: A single-core AArch64 kernel for the Raspberry Pi 3 in C and ARMv8 assembly, with
   no libc, built by following Sergey Matyukevich's raspberry-pi-os lesson series.
 - Hard part: Boot and BSS setup, dropping from EL3/EL2 to EL1, exception vectors and timer
@@ -211,6 +241,16 @@ and a proof element.
 
 ## More projects (compact cards: name, one line, links)
 
+- **CampsiteLottery** (CMPUT 301 team project, Sep – Nov 2026): Android app for
+  lottery-based campsite booking in Kotlin, Jetpack Compose, and Firestore, built by a team of
+  seven in weekly Scrum sprints with TA sprint reviews, a GitHub issue backlog (80 issues), and
+  pull requests merged by teammates. Ayaan: 61 of 167 commits (the most on the team), 15
+  merged PRs (14 merged by teammates), and the GitHub Actions CI. His features: device-based
+  identity and profiles, campsite search and filters, winner booking (one atomic Firestore
+  write of the reservation and per-night claims so competing winners can't double-book),
+  reviews and ratings with admin moderation, profile images, the app-wide restyle, and model
+  unit tests. Don't claim the lottery draw, notifications, messaging, or owner/admin screens
+  he didn't build. https://github.com/cmput301-iceage/project
 - **macwifi**: Terminal UI for managing Wi-Fi on macOS, a clean-room port of the Linux tool
   impala, with a LaunchAgent daemon and client talking over a Unix socket.
   https://github.com/mayaanhafeez/macwifi
